@@ -1,0 +1,82 @@
+.portrait .atlas {
+  background-image: url(/world.png);
+  background-size: 600% 600%;
+  transform: scale(1.13);
+}
+.choices {
+  max-height: 215px;
+  overflow: auto;
+  scrollbar-color: var(--accent) transparent;
+}
+.move {
+  border-right: 2px solid var(--accent);
+  padding: 12px;
+  background: #ffffff06;
+  margin: 14px 0;
+  border-radius: 10px;
+}
+.move p {
+  margin: 5px 0;
+}
+.move strong {
+  font-size: 17px;
+}
+.rune {
+  transform-origin: 50px 50px;
+  animation: rotateRune var(--period) linear infinite;
+}
+.rune path {
+  stroke-dasharray: 13 5;
+  animation: flow var(--beat) linear infinite;
+}
+.rune circle {
+  animation: breathe var(--beat) ease-in-out infinite alternate;
+}
+@keyframes rotateRune {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+    stroke-width: 1.6;
+  }
+}
+.c0 .portrait:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    #fbb38038 46%,
+    transparent 56%
+  );
+  background-size: 360% 100%;
+  animation: noir 5s infinite;
+  pointer-events: none;
+}
+@keyframes noir {
+  from {
+    background-position: 100%;
+  }
+  to {
+    background-position: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rune *,
+  .rune,
+  .c0 .portrait:after {
+    animation: none !important;
+  }
+}

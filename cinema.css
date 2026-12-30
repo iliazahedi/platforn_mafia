@@ -1,0 +1,384 @@
+.portrait {
+  display: block;
+  width: min(100%, 290px);
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  margin: auto;
+  border: 1px solid var(--accent);
+  box-shadow: 0 10px 24px #0007;
+  isolation: isolate;
+}
+.face,
+.portrait svg,
+.scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.face {
+  background: url(/cast.png) no-repeat;
+  background-size: 400% 400%;
+  transform: scale(1.09);
+}
+.portrait svg,
+.scene svg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.58;
+  filter: drop-shadow(0 0 2px var(--accent));
+}
+.gallery {
+  text-align: center;
+}
+.gallery summary {
+  text-align: right;
+  margin-bottom: 12px;
+}
+.gallery button {
+  margin: 3px;
+}
+.private {
+  height: clamp(345px, 54svh, 510px);
+}
+.flip {
+  width: 100%;
+  line-height: 1.55;
+}
+.flip .portrait {
+  width: min(100%, 30svh, 285px);
+}
+.flip b {
+  margin: 10px auto 4px;
+  font-size: 23px;
+}
+.smoke {
+  filter: blur(2px);
+  animation: smoke 4s infinite ease-in-out;
+}
+@keyframes smoke {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  50% {
+    opacity: 1;
+  }
+  90% {
+    transform: translate(8px, -15px);
+    opacity: 0;
+  }
+}
+.slash,
+.trace,
+.ink {
+  stroke-dasharray: 160;
+  animation: draw 3s infinite;
+}
+.slash {
+  animation-duration: 2.1s;
+}
+.ink {
+  animation-direction: reverse;
+  animation-duration: 5s;
+}
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 160;
+  }
+  60% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -160;
+  }
+}
+.search {
+  animation: search 5s infinite alternate;
+}
+@keyframes search {
+  0% {
+    transform: translate(15px, 70px);
+  }
+  50% {
+    transform: translate(45px, 41px);
+  }
+  100% {
+    transform: translate(90px, 52px);
+  }
+}
+.aim,
+.veil,
+.orbit,
+.ring {
+  transform-origin: center;
+}
+.aim {
+  animation: aim 4s infinite;
+}
+@keyframes aim {
+  0%,
+  100% {
+    transform: translate(9px, -14px) scale(1.45);
+    opacity: 0.2;
+  }
+  60%,
+  80% {
+    transform: scale(0.88);
+  }
+}
+.window {
+  animation: light 6s infinite alternate;
+}
+@keyframes light {
+  to {
+    transform: translateY(35px);
+    opacity: 0.25;
+  }
+}
+.balance {
+  animation: sway 2s infinite alternate ease-in-out;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-15deg);
+  }
+  to {
+    transform: rotate(15deg);
+  }
+}
+.letter {
+  animation: deliver 4s infinite;
+}
+@keyframes deliver {
+  0% {
+    transform: translate(-80px, 15px) rotate(-12deg);
+  }
+  35%,
+  75% {
+    transform: translate(0);
+  }
+  100% {
+    transform: translate(90px, -10px);
+  }
+}
+.unlock {
+  animation: key 3s infinite;
+}
+@keyframes key {
+  0%,
+  100% {
+    transform: rotate(36deg);
+  }
+  52%,
+  70% {
+    transform: rotate(150deg);
+  }
+}
+.veil {
+  animation: unmask 5s infinite;
+}
+@keyframes unmask {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  40%,
+  70% {
+    opacity: 0;
+    transform: rotate(55deg) scale(1.7);
+  }
+}
+.turn,
+.orbit {
+  animation: spin 14s linear infinite;
+}
+.orbit {
+  animation-duration: 24s;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lamp {
+  filter: blur(6px);
+  animation: glow 1.4s infinite alternate;
+}
+@keyframes glow {
+  0% {
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  68% {
+    opacity: 0.54;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.ring {
+  transform-origin: 50px 78px;
+  animation: ring 4s infinite;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.2);
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+.mist {
+  filter: blur(4px);
+  animation: fog 5s infinite alternate;
+}
+@keyframes fog {
+  to {
+    transform: translate(-24px, -20px);
+  }
+}
+.scene {
+  display: grid;
+  align-items: end;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 2.25;
+  width: 100%;
+  margin-bottom: 15px;
+  background: #151319;
+}
+.scene strong {
+  position: relative;
+  justify-content: start;
+  padding: 15px;
+  background: linear-gradient(transparent, #070609e8);
+  text-shadow: 0 2px 6px black;
+}
+.scene .art {
+  background-position: 30% var(--y);
+  background-size:
+    auto,
+    145% auto;
+}
+.teaser {
+  display: block;
+  padding: 0;
+  height: auto;
+}
+.teaser .scene {
+  aspect-ratio: 1.1;
+}
+.teaser .scene .art {
+  background-size:
+    auto,
+    290% auto;
+}
+.teaser .scene strong {
+  font-size: 32px;
+}
+.teaser {
+  padding-bottom: 16px;
+}
+.scene svg {
+  opacity: 0.68;
+}
+.rain {
+  animation: rain 0.72s infinite linear;
+  opacity: 0.5;
+  stroke: #e2e8fc;
+  stroke-width: 0.25;
+}
+@keyframes rain {
+  to {
+    transform: translate(-14px, 49px);
+  }
+}
+.papers {
+  animation: paper 5s infinite alternate ease-in-out;
+}
+@keyframes paper {
+  to {
+    transform: translate(-35px, -18px) rotate(9deg);
+  }
+}
+.scene.night .art {
+  filter: brightness(0.65) saturate(0.8);
+}
+.moon {
+  animation: rise 3s both;
+}
+.sun {
+  filter: drop-shadow(0 0 9px gold);
+  animation: rise 2s both;
+}
+.day .art {
+  animation: dawn 2.4s both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(70px);
+    opacity: 0;
+  }
+}
+@keyframes dawn {
+  from {
+    filter: brightness(0.35);
+  }
+  to {
+    filter: brightness(1.4) sepia(0.35);
+  }
+}
+.spark {
+  animation: spark 3.9s linear infinite;
+  stroke: gold;
+  stroke-width: 1.2;
+}
+@keyframes spark {
+  0% {
+    transform: translateY(90px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-95px);
+    opacity: 0;
+  }
+}
+.end strong {
+  color: #ffe2a4;
+}
+.defeat .art {
+  animation: fadeout 3s both;
+}
+.defeat svg {
+  animation: fall 3s both;
+}
+@keyframes fadeout {
+  to {
+    filter: grayscale(1) brightness(0.46);
+  }
+}
+@keyframes fall {
+  to {
+    transform: translateY(75%);
+    opacity: 0.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .veil,
+  .slash {
+    opacity: 0.2;
+  }
+}

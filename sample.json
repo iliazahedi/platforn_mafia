@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "gameId": "clocktower",
+  "packId": "test",
+  "scriptId": "test",
+  "scriptName": "رنگ‌ها (آزمایشی)",
+  "minPlayers": 5,
+  "maxPlayers": 5,
+  "setupTable": {
+    "5": {
+      "test": 5
+    }
+  },
+  "roles": [
+    {
+      "id": "a",
+      "name": "لاجوردی",
+      "category": "test",
+      "description": "رنگ خود را به خاطر بسپار.",
+      "artKey": "test"
+    },
+    {
+      "id": "b",
+      "name": "سبز",
+      "category": "test",
+      "description": "رنگ خود را به خاطر بسپار.",
+      "artKey": "test"
+    },
+    {
+      "id": "c",
+      "name": "زرد",
+      "category": "test",
+      "description": "رنگ خود را به خاطر بسپار.",
+      "artKey": "test"
+    },
+    {
+      "id": "d",
+      "name": "صورتی",
+      "category": "test",
+      "description": "رنگ خود را به خاطر بسپار.",
+      "artKey": "test"
+    },
+    {
+      "id": "e",
+      "name": "قرمز",
+      "category": "test",
+      "description": "رنگ خود را به خاطر بسپار.",
+      "artKey": "test"
+    }
+  ],
+  "firstNightOrder": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+  ],
+  "otherNightOrder": [
+    "e",
+    "d",
+    "c",
+    "b",
+    "a"
+  ],
+  "statuses": [
+    "آماده"
+  ],
+  "exceptions": "فقط برای تمرین"
+}

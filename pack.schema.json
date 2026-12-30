@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "packId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+    },
+    "gameId": {
+      "type": "string",
+      "enum": [
+        "clocktower",
+        "council"
+      ]
+    },
+    "scriptId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+    },
+    "scriptName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "minPlayers": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 15
+    },
+    "maxPlayers": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 15
+    },
+    "setupTable": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        }
+      }
+    },
+    "roles": {
+      "maxItems": 150,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "category": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "artKey": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "description",
+          "artKey"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "firstNightOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+      }
+    },
+    "otherNightOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,60}$"
+      }
+    },
+    "statuses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "exceptions": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "packId",
+    "gameId",
+    "scriptId",
+    "scriptName",
+    "minPlayers",
+    "maxPlayers",
+    "setupTable",
+    "roles",
+    "firstNightOrder",
+    "otherNightOrder",
+    "statuses",
+    "exceptions"
+  ],
+  "additionalProperties": false
+}
